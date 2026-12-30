@@ -3,7 +3,7 @@
 }
 
 .whats-pixelplay .section-title {
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--font-display);
   font-size: 28px;
   text-align: center;
   color: #ffffff;
@@ -28,7 +28,7 @@
 
 /* LEFT */
 .info-tagline {
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--font-display);
   font-size: 1.3rem;
   line-height: 1.8;
   color: #00ff88;
@@ -55,7 +55,7 @@
 }
 
 .stat-number {
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--font-display);
   font-size: 1.5rem;
   color: #00ff88;
 }
@@ -69,7 +69,7 @@
 
 /* RIGHT */
 .info-right-title {
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--font-display);
   font-size: 0.7rem;
   color: #ffffff;
   letter-spacing: 0.1em;

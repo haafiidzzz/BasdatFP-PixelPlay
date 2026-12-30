@@ -10,12 +10,13 @@ import SignIn from './pages/SignIn';
 import Leaderboard from './pages/Leaderboard';
 import Achievements from './pages/Achievements';
 import Library from './pages/Library';
+import Shop from './pages/Shop';
 import GenrePage from './pages/GenrePage';
 import './App.css';
 
 // Protected Route Component
 const ProtectedRoute = ({ element, loading, user }) => {
-  if (loading) return <div>Loading...</div>;
+  if (loading) return <div className="route-loader"><span className="loader-mark" />Memuat PixelPlay...</div>;
   return user ? element : <Navigate to="/landing" replace />;
 };
 
@@ -56,9 +57,14 @@ function AppContent() {
             element={<ProtectedRoute element={<Library />} loading={loading} user={user} />}
           />
           <Route
+            path="/shop"
+            element={<ProtectedRoute element={<Shop />} loading={loading} user={user} />}
+          />
+          <Route
             path="/genre/:slug"
             element={<ProtectedRoute element={<GenrePage />} loading={loading} user={user} />}
           />
+          <Route path="*" element={<Navigate to={user ? '/' : '/landing'} replace />} />
         </Routes>
       </main>
       {user && <Footer />}

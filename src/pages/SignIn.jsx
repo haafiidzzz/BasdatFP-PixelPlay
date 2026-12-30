@@ -18,7 +18,7 @@ const SignIn = () => {
     setLoading(true);
     setMessage({ type: '', text: '' });
 
-    const { data, error } = await authService.signIn(formData);
+    const { error } = await authService.signIn(formData);
 
     if (error) {
       setMessage({
@@ -40,8 +40,9 @@ const SignIn = () => {
   return (
     <div className="auth-page">
       <div className="auth-container">
-        <h1 className="auth-title">SIGN IN</h1>
-        <p className="auth-subtitle">Welcome back to PixelPlay</p>
+        <span className="showcase-kicker">PIXELPLAY / PLAYER ACCESS</span>
+        <h1 className="auth-title">Senang melihatmu lagi.</h1>
+        <p className="auth-subtitle">Masuk dan lanjutkan petualanganmu.</p>
 
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="form-group">
@@ -52,7 +53,7 @@ const SignIn = () => {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="Enter your email"
+              placeholder="nama@email.com"
               required
             />
           </div>
@@ -65,7 +66,7 @@ const SignIn = () => {
               name="password"
               value={formData.password}
               onChange={handleChange}
-              placeholder="Enter your password"
+              placeholder="Masukkan password"
               required
             />
           </div>
@@ -77,14 +78,14 @@ const SignIn = () => {
           )}
 
           <button type="submit" className="auth-btn" disabled={loading}>
-            {loading ? 'SIGNING IN...' : 'SIGN IN'}
+            {loading ? 'Memeriksa akun...' : 'Masuk ke PixelPlay'}
           </button>
         </form>
         
 
         <p className="auth-footer">
-          Don't have an account?{' '}
-          <Link to="/signup" className="auth-link">SIGN UP</Link>
+          Belum punya akun?{' '}
+          <Link to="/signup" className="auth-link">Buat akun</Link>
         </p>
       </div>
     </div>

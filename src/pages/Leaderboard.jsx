@@ -42,29 +42,30 @@ const Leaderboard = () => {
   return (
     <div className="leaderboard-page">
       <div className="leaderboard-header">
-        <h1 className="leaderboard-title">🏆 LEADERBOARD 🏆</h1>
-        <p className="leaderboard-subtitle">Top 100 PixelPlay Players</p>
+        <span className="showcase-kicker">PIXELPLAY / KOMUNITAS</span>
+        <h1 className="leaderboard-title">Papan peringkat.</h1>
+        <p className="leaderboard-subtitle">Lihat pemain dengan poin tertinggi di PixelPlay.</p>
       </div>
 
       {loading && (
         <div className="leaderboard-state">
-          <p>Loading leaderboard...</p>
+          <p>Memuat papan peringkat...</p>
         </div>
       )}
 
       {error && (
         <div className="leaderboard-state error">
-          <p>❌ Error: {error}</p>
-          <button onClick={fetchLeaderboard} className="retry-btn">RETRY</button>
+          <p>Gagal memuat peringkat: {error}</p>
+          <button onClick={fetchLeaderboard} className="retry-btn">Coba lagi</button>
         </div>
       )}
 
       {!loading && !error && leaderboard.length === 0 && (
         <div className="leaderboard-state empty">
           <p className="empty-icon">🎮</p>
-          <p className="empty-title">No Players Yet</p>
+          <p className="empty-title">Belum ada pemain</p>
           <p className="empty-text">
-            Be the first to claim the top spot!
+            Jadilah pemain pertama yang mengisi posisi teratas.
           </p>
         </div>
       )}
@@ -101,16 +102,16 @@ const Leaderboard = () => {
                 <div className="user-info">
                   <div className="user-name">
                     {player.display_name || player.username}
-                    {isCurrentUser && <span className="you-badge">YOU</span>}
+                    {isCurrentUser && <span className="you-badge">KAMU</span>}
                   </div>
                   <div className="user-username">@{player.username}</div>
                 </div>
 
                 <div className="points-section">
                  <span className="points-value">
-  {(player.total_points || 0).toLocaleString()}
-</span>
-                  <span className="points-label">PTS</span>
+  {(player.total_points || 0).toLocaleString('id-ID')}
+  </span>
+  <span className="points-label">POIN</span>
                 </div>
               </div>
             );

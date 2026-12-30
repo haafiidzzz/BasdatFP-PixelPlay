@@ -18,31 +18,8 @@ async signUp({ email, password, username }) {
     return { data, error };
   }
 
-  // ambil user
-  const user = data?.user;
-
-  // insert ke profiles
-  if (user) {
-
-    const { error: profileError } = await supabase
-      .from('profiles')
-      .insert([
-        {
-          id: user.id,
-          username: username,
-          display_name: username,
-        },
-      ]);
-
-    if (profileError) {
-      console.error(profileError);
-      return {
-        data,
-        error: profileError,
-      };
-    }
-  }
-
+  // Database trigger creates rows in users and profiles, including when
+  // email confirmation is enabled and this browser has no authenticated session.
   return { data, error: null };
 },
 

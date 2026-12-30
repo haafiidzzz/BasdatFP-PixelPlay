@@ -46,30 +46,31 @@ const Achievements = () => {
   return (
     <div className="achievements-page">
       <div className="achievements-header">
-        <h1 className="achievements-title">🎯 ACHIEVEMENTS</h1>
+        <span className="showcase-kicker">PIXELPLAY / PROGRESS</span>
+        <h1 className="achievements-title">Pencapaian.</h1>
         <p className="achievements-subtitle">
           {user
-            ? `Unlock achievements to earn poin & climb the leaderboard`
-            : `Sign in to track your progress`}
+            ? 'Selesaikan tantangan, kumpulkan poin, dan naikkan peringkatmu.'
+            : 'Masuk untuk melihat progress bermainmu.'}
         </p>
       </div>
 
       {loading && (
         <div className="achievement-state">
-          <p>Loading achievements...</p>
+          <p>Memuat pencapaian...</p>
         </div>
       )}
 
       {error && (
         <div className="achievement-state error">
-          <p>❌ Error: {error}</p>
+          <p>Gagal memuat pencapaian: {error}</p>
         </div>
       )}
 
       {!loading && !error && allAchievements.length === 0 && (
         <div className="achievement-state empty">
           <p className="empty-icon">🏅</p>
-          <p>No achievements available yet</p>
+          <p>Belum ada pencapaian yang tersedia.</p>
         </div>
       )}
 
@@ -86,16 +87,16 @@ const Achievements = () => {
                   {ach.icon_url ? (
                     <img src={ach.icon_url} alt={ach.nama} />
                   ) : (
-                    <span>{isUnlocked ? '🏆' : '🔒'}</span>
+                    <span>{isUnlocked ? '🏆' : '◇'}</span>
                   )}
                 </div>
                 <h3 className="achievement-name">{ach.nama}</h3>
                 <p className="achievement-desc">{ach.deskripsi}</p>
                 <div className="achievement-points">
-                  +{ach.poin_reward || 0} PTS
+                  +{ach.poin_reward || 0} POIN
                 </div>
                 {isUnlocked && (
-                  <div className="achievement-badge-unlocked">UNLOCKED ✓</div>
+                  <div className="achievement-badge-unlocked">TERBUKA ✓</div>
                 )}
               </div>
             );

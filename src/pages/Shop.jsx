@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { shopService } from '../services/shopService';
+import { getGameImageUrl } from '../utils/gameImage';
 import './Shop.css';
 
 const Shop = () => {
@@ -8,116 +9,122 @@ const Shop = () => {
   const [games, setGames] = useState([]);
   const [ownedIds, setOwnedIds] = useState(new Set());
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [buyingId, setBuyingId] = useState(null);
   const [message, setMessage] = useState(null);
 
   useEffect(() => {
+    let active = true;
+
+    const fetchData = async () => {
+      setLoading(true);
+      setLoadError('');
+      const { data, error } = await shopService.getAllGames();
+      if (!active) return;
+      if (error) {
+        setLoadError(error.message || 'Katalog belum dapat dimuat.');
+        setGames([]);
+        setLoading(false);
+        return;
+      }
+
+      setGames(data || []);
+      if (user) {
+        const { data: purchases, error: purchaseError } = await shopService.getUserPurchases(user.id);
+        if (!active) return;
+        if (purchaseError) {
+          setLoadError(purchaseError.message || 'Koleksi game belum dapat dimuat.');
+        }
+        setOwnedIds(new Set((purchases || []).map((purchase) => purchase.game_id)));
+      } else {
+        setOwnedIds(new Set());
+      }
+      setLoading(false);
+    };
+
     fetchData();
+    return () => { active = false; };
   }, [user]);
-
-  const fetchData = async () => {
-    setLoading(true);
-    const { data: allGames } = await shopService.getAllGames();
-    setGames(allGames || []);
-
-    if (user) {
-      const { data: purchases } = await shopService.getUserPurchases(user.id);
-      const ids = new Set((purchases || []).map((p) => p.game_id));
-      setOwnedIds(ids);
-    }
-    setLoading(false);
-  };
 
   const handleBuy = async (game) => {
     if (!user) {
-      setMessage({ type: 'error', text: 'Login dulu untuk beli game!' });
+      setMessage({ type: 'error', text: 'Masuk dulu untuk menambahkan game.' });
+      return;
+    }
+    if (Number(game.price) > 0) {
+      setMessage({ type: 'error', text: 'Pembayaran game berbayar belum tersedia.' });
       return;
     }
 
     setBuyingId(game.id);
-
-    // LOGIKA PEMBELIAN BARU:
-    if (game.price === 0) {
-      // 1. Jika harga 0 (Gratis), langsung masukkan ke database sebagai berhasil
+    try {
       const result = await shopService.purchaseGame(user.id, game.id, 0);
-      
       if (result.success) {
-        setOwnedIds((prev) => new Set([...prev, game.id]));
-        setMessage({ type: 'success', text: `✅ ${game.nama} berhasil ditambahkan ke Library!` });
+        setOwnedIds((previous) => new Set([...previous, game.id]));
+        setMessage({ type: 'success', text: `${game.nama} berhasil ditambahkan ke koleksi.` });
       } else {
-        setMessage({ type: 'error', text: 'Gagal mengklaim game gratis.' });
+        setMessage({ type: 'error', text: result.message || 'Game gagal ditambahkan.' });
       }
-    } else {
-      // 2. Jika harga > 0 (Berbayar), tolak pembelian
-      // Kita beri sedikit delay agar seolah-olah sistem memproses
-      setTimeout(() => {
-        setMessage({ 
-          type: 'error', 
-          text: `❌ Gagal membeli ${game.nama}. Sistem pembayaran belum tersedia.` 
-        });
-        setBuyingId(null);
-      }, 1000); 
-      
-      // Bersihkan toast setelah beberapa detik dan langsung return agar tidak lanjut ke bawah
-      setTimeout(() => setMessage(null), 4000);
-      return; 
+    } catch (error) {
+      setMessage({ type: 'error', text: error.message || 'Game gagal ditambahkan. Coba lagi.' });
+    } finally {
+      setBuyingId(null);
+      window.setTimeout(() => setMessage(null), 3500);
     }
-
-    setBuyingId(null);
-    setTimeout(() => setMessage(null), 3000);
   };
 
   return (
-    <div className="shop-page">
-      <div className="shop-header">
-        <h1 className="shop-title">🛒 GAME STORE</h1>
-        <p className="shop-subtitle">Beli game favoritmu dan mulai bermain</p>
-      </div>
+    <section className="shop-page">
+      <header className="shop-header">
+        <span className="showcase-kicker">PIXELPLAY / STORE</span>
+        <h1 className="shop-title">Temukan game berikutnya.</h1>
+        <p className="shop-subtitle">Pilih game untuk ditambahkan ke koleksi personalmu.</p>
+      </header>
 
-      {message && (
-        <div className={`shop-toast ${message.type}`}>{message.text}</div>
-      )}
+      {message && <div className={`shop-toast ${message.type}`} role="status">{message.text}</div>}
 
       {loading ? (
-        <div className="shop-state">Loading games...</div>
+        <div className="shop-state"><span className="loader-mark" />Memuat katalog game...</div>
+      ) : loadError ? (
+        <div className="shop-state error" role="alert">{loadError}</div>
+      ) : games.length === 0 ? (
+        <div className="shop-state">Katalog masih kosong. Jalankan <code>supabase/seed.sql</code> di Supabase SQL Editor.</div>
       ) : (
         <div className="shop-grid">
           {games.map((game) => {
             const owned = ownedIds.has(game.id);
+            const free = Number(game.price) === 0;
             return (
-              <div key={game.id} className={`shop-card ${owned ? 'owned' : ''}`}>
+              <article key={game.id} className={`shop-card ${owned ? 'owned' : ''}`}>
                 <div className="shop-card-cover">
-                  <img
-                    src={`https://placehold.co/300x400/1a1a2e/00ff88?text=${encodeURIComponent(game.nama)}`}
-                    alt={game.nama}
-                  />
-                  {owned && <div className="owned-badge">✓ OWNED</div>}
+                  <img src={getGameImageUrl(game)} alt={game.nama} loading="lazy" />
+                  <span className="shop-card-price">{free ? 'GRATIS' : `Rp ${Number(game.price).toLocaleString('id-ID')}`}</span>
+                  {owned && <span className="owned-badge">SUDAH DIMILIKI</span>}
                 </div>
                 <div className="shop-card-info">
-                  <h3 className="shop-card-title">{game.nama}</h3>
+                  <h2 className="shop-card-title">{game.nama}</h2>
                   <div className="shop-card-footer">
-                    <span className="shop-card-price">
-                      {game.price === 0 ? 'FREE' : `Rp ${Number(game.price).toLocaleString('id-ID')}`}
-                    </span>
+                    <span className="shop-card-caption">{free ? 'Tambahkan ke koleksi' : 'Pembayaran segera hadir'}</span>
                     {owned ? (
-                      <button className="btn-owned" disabled>Dimiliki</button>
+                      <button className="btn-owned" type="button" disabled>Di koleksi</button>
                     ) : (
                       <button
                         className="btn-buy"
+                        type="button"
                         onClick={() => handleBuy(game)}
-                        disabled={buyingId === game.id}
+                        disabled={buyingId === game.id || !free}
                       >
-                        {buyingId === game.id ? 'Proses...' : (game.price === 0 ? 'Klaim' : 'Beli')}
+                        {buyingId === game.id ? 'Menambahkan...' : free ? 'Klaim' : 'Segera'}
                       </button>
                     )}
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
       )}
-    </div>
+    </section>
   );
 };
 

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { supabase } from '../supabaseClient';
 import './SignUp.css';
 import { authService } from '../services/authService';
 
@@ -41,7 +40,7 @@ const SignUp = () => {
 
     try {
       // Sign up ke Supabase Auth
-const { data, error } = await authService.signUp({
+const { error } = await authService.signUp({
   email: formData.email,
   password: formData.password,
   username: formData.username,
@@ -74,8 +73,9 @@ const { data, error } = await authService.signUp({
   return (
     <div className="auth-page">
       <div className="auth-container">
-        <h1 className="auth-title">SIGN UP</h1>
-        <p className="auth-subtitle">Join PixelPlay community</p>
+        <span className="showcase-kicker">PIXELPLAY / PLAYER ACCESS</span>
+        <h1 className="auth-title">Mulai petualanganmu.</h1>
+        <p className="auth-subtitle">Buat akun dan bangun koleksi game-mu.</p>
 
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="form-group">
@@ -86,7 +86,7 @@ const { data, error } = await authService.signUp({
               name="username"
               value={formData.username}
               onChange={handleChange}
-              placeholder="Enter your username"
+              placeholder="Pilih username"
               required
               minLength={3}
             />
@@ -100,7 +100,7 @@ const { data, error } = await authService.signUp({
               name="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="Enter your email"
+              placeholder="nama@email.com"
               required
             />
           </div>
@@ -113,7 +113,7 @@ const { data, error } = await authService.signUp({
               name="password"
               value={formData.password}
               onChange={handleChange}
-              placeholder="Min. 6 characters"
+              placeholder="Minimal 6 karakter"
               required
               minLength={6}
             />
@@ -130,13 +130,13 @@ const { data, error } = await authService.signUp({
             className="auth-btn"
             disabled={loading}
           >
-            {loading ? 'CREATING ACCOUNT...' : 'CREATE ACCOUNT'}
+            {loading ? 'Membuat akun...' : 'Buat akun PixelPlay'}
           </button>
         </form>
 
         <p className="auth-footer">
-          Already have an account?{' '}
-          <Link to="/signin" className="auth-link">SIGN IN</Link>
+          Sudah punya akun?{' '}
+          <Link to="/signin" className="auth-link">Masuk</Link>
         </p>
       </div>
     </div>

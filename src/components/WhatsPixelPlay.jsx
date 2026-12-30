@@ -1,64 +1,39 @@
 import './WhatsPixelPlay.css';
 
-const WhatsPixelPlay = () => {
-  return (
-    <section className="whats-pixelplay">
-      <h2 className="section-title">WHAT IS PIXELPLAY ?</h2>
+const genreNames = ['Action', 'Adventure', 'RPG', 'Shooter', 'Puzzle', 'Strategy', 'Horror', 'Arcade'];
 
-      <div className="info-box">
-        <div className="info-content">
-          <div className="info-left">
-            <p className="info-tagline">Your Ultimate<br />Gaming Universe</p>
-            <p className="info-desc">
-              PixelPlay adalah platform cloud gaming revolusioner tempat kamu bisa memiliki dan memainkan ratusan game terbaik tanpa batas. Beli sekali, mainkan selamanya—langsung dari browser kamu! Lupakan proses unduhan yang memakan waktu atau kapasitas harddisk yang penuh. Di PixelPlay, semua game berjalan di server awan super cepat kami. Cukup pilih game favoritmu, selesaikan pembelian, dan klik Play untuk langsung masuk ke dalam petualangan seru secara online!
-            </p>
-            <div className="info-stats">
-              <div className="stat-item">
-                <span className="stat-number">100+</span>
-                <span className="stat-label">Games</span>
-              </div>
-              <div className="stat-item">
-                <span className="stat-number">8</span>
-                <span className="stat-label">Genre</span>
-              </div>
-              <div className="stat-item">
-                <span className="stat-number">∞</span>
-                <span className="stat-label">Fun</span>
-              </div>
-            </div>
+const WhatsPixelPlay = () => (
+  <section className="whats-pixelplay" aria-labelledby="about-title">
+    <div className="about-heading">
+      <div><span className="section-kicker">MORE THAN A GAME LIST</span><h2 className="section-title" id="about-title">Your play, in one place.</h2></div>
+      <p>PixelPlay membantu kamu menata koleksi dan melihat perjalanan bermainmu tumbuh dari waktu ke waktu.</p>
+    </div>
+    <div className="info-box">
+      <div className="info-content">
+        <div className="info-left">
+          <span className="about-mark" aria-hidden="true">P<span>.</span></span>
+          <p className="info-tagline">Temukan. Koleksi.<br />Main lagi.</p>
+          <p className="info-desc">Jelajahi katalog, simpan game ke library personal, catat sesi bermain, dan kumpulkan achievement. Semua progress kamu tinggal satu tempat.</p>
+          <div className="info-stats">
+            <div className="stat-item"><span className="stat-number">08</span><span className="stat-label">genre pilihan</span></div>
+            <div className="stat-item"><span className="stat-number">01</span><span className="stat-label">library personal</span></div>
+            <div className="stat-item"><span className="stat-number">∞</span><span className="stat-label">next sessions</span></div>
           </div>
-
-          <div className="info-right">
-            <p className="info-right-title">Genre</p>
-            <div className="genre-tags">
-              {[
-                { icon: '⚔️', label: 'Action' },
-                { icon: '🗺️', label: 'Adventure' },
-                { icon: '🧙', label: 'RPG' },
-                { icon: '🔫', label: 'Shooter' },
-                { icon: '🧩', label: 'Puzzle' },
-                { icon: '♟️', label: 'Strategy' },
-                { icon: '👻', label: 'Horror' },
-                { icon: '🕹️', label: 'Arcade' },
-              ].map((g) => (
-                <div key={g.label} className="genre-tag">
-                  <span>{g.icon}</span> {g.label}
-                </div>
-              ))}
-            </div>
-
-            <p className="info-right-title" style={{ marginTop: '1.5rem' }}>Fitur Unggulan</p>
-            <ul className="feature-list">
-              <li>☁️ Instant Cloud Play: Mainkan game favoritmu instan lewat cloud streaming tanpa perlu mengunduh atau memasang file apa pun.</li>
-              <li>🛒 One-Time Purchase: Cukup beli game impianmu sekali, dan game tersebut akan tersimpan di Library pribadi kamu selamanya.</li>
-              <li>🏆 Achievement & Leaderboard System: Buktikan kemampuanmu dan bersainglah dengan gamer lain di seluruh dunia.</li>
-              <li>🖥️ Ramah Spesifikasi: Tidak perlu device gaming mahal. Selama kamu terhubung ke internet, game seberat apa pun akan berjalan dengan lancar!</li>
-            </ul>
+        </div>
+        <div className="info-right">
+          <p className="info-right-title">Cari sesuai mood</p>
+          <div className="genre-tags">
+            {genreNames.map((genre, index) => <span key={genre} className="genre-tag"><i>0{index + 1}</i>{genre}</span>)}
+          </div>
+          <div className="about-feature-list">
+            <div><span className="about-feature-icon">▤</span><span><b>Koleksi milikmu</b><small>Game yang sudah ditambahkan tersimpan di library.</small></span></div>
+            <div><span className="about-feature-icon">↗</span><span><b>Progress terlihat</b><small>Lihat sesi bermain, achievement, dan poinmu.</small></span></div>
+            <div><span className="about-feature-icon">⌁</span><span><b>Ruang terus berkembang</b><small>Katalog dan pengalaman PixelPlay bisa tumbuh bareng kamu.</small></span></div>
           </div>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default WhatsPixelPlay;

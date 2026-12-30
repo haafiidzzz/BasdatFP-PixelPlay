@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { shopService } from '../services/shopService';
 import { supabase } from '../supabaseClient'; 
+import { getGameImageUrl } from '../utils/gameImage';
 import './GenrePage.css';
 
 const GENRE_MAP = {
@@ -14,13 +15,6 @@ const GENRE_MAP = {
   strategy:  { label: 'Strategy',  icon: '♟️' },
   horror:    { label: 'Horror',    icon: '👻' },
   arcade:    { label: 'Arcade',    icon: '🕹️' },
-};
-
-const getGameImageUrl = (game) => {
-  if (!game?.thumbnail) {
-    return `https://placehold.co/300x400/1a1a2e/00ff88?text=${encodeURIComponent(game?.nama || 'Game')}`;
-  }
-  return `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/game-thumbnail/${game.thumbnail}`;
 };
 
 const GenrePage = () => {
@@ -106,13 +100,14 @@ const GenrePage = () => {
       {toast && <div className={`genre-toast ${toast.type}`}>{toast.text}</div>}
 
       <div className="genre-page-header">
-        <button className="back-btn" onClick={() => navigate(-1)}>← Back</button>
-        <h1 className="genre-page-title">{genre.icon} {genre.label.toUpperCase()}</h1>
-        <p className="genre-page-sub">{games.length} games</p>
+        <button className="back-btn" onClick={() => navigate(-1)}>← Kembali</button>
+        <span className="showcase-kicker">PIXELPLAY / GENRE</span>
+        <h1 className="genre-page-title">{genre.label}.</h1>
+        <p className="genre-page-sub">{games.length} game dalam genre ini</p>
       </div>
 
       {loading ? (
-        <div className="genre-state">Loading...</div>
+        <div className="genre-state"><span className="loader-mark" />Memuat game...</div>
       ) : games.length === 0 ? (
         <div className="genre-state">Belum ada game untuk genre ini.</div>
       ) : (

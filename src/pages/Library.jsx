@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { shopService } from '../services/shopService';
 import { achievementService } from '../services/achievementService';
+import { getGameImageUrl } from '../utils/gameImage';
 import './Library.css';
 
 const Library = () => {
@@ -86,7 +87,9 @@ const Library = () => {
   return (
     <div className="library-page">
       <div className="library-header">
-        <h1 className="library-title">🎮 MY LIBRARY</h1>
+        <span className="showcase-kicker">PIXELPLAY / KOLEKSI</span>
+        <h1 className="library-title">Koleksi game.</h1>
+        <p className="library-subtitle">Semua game milikmu, siap dimainkan lagi.</p>
       </div>
 
       {notification && (
@@ -94,11 +97,11 @@ const Library = () => {
       )}
 
       {loading ? (
-        <div className="library-state">Loading library...</div>
+        <div className="library-state"><span className="loader-mark" />Memuat koleksi...</div>
       ) : purchases.length === 0 ? (
         <div className="library-empty">
           <p className="empty-icon">📭</p>
-          <p>Belum punya game. Beli dulu di <a href="/shop">Store</a>!</p>
+          <p>Belum ada game di koleksimu. Temukan game baru di <a href="/shop">Toko</a>.</p>
         </div>
       ) : (
         <div className="library-grid">
@@ -106,12 +109,8 @@ const Library = () => {
             <div key={p.game_id} className="library-card">
               <div className="library-card-cover">
                 <img
-                 src={
-   p.games?.thumbnail 
-    ? `https://kvbutztvwzsbhqnerssa.supabase.co/storage/v1/object/public/game-thumbnail/${p.games.thumbnail}`
-    : `https://placehold.co/300x400/1a1a2e/00ff88?text=${encodeURIComponent(p.games?.nama || 'Game')}`
-}
-alt={p.games?.nama || 'Game Thumbnail'}
+                  src={getGameImageUrl(p.games)}
+                  alt={p.games?.nama || 'Game'}
                 />
               </div>
               <div className="library-card-info">
@@ -127,7 +126,7 @@ alt={p.games?.nama || 'Game Thumbnail'}
                   onClick={() => handlePlay(p)}
                   disabled={playingId === p.game_id}
                 >
-                  {playingId === p.game_id ? '⏳ Memainkan...' : '▶ PLAY'}
+                  {playingId === p.game_id ? 'Memulai...' : 'Mainkan'}
                 </button>
               </div>
             </div>

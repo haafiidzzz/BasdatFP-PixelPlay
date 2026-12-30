@@ -217,7 +217,7 @@
 }
 
 .modal-title {
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--font-display);
   font-size: 0.85rem;
   color: #fff;
   text-align: center;
@@ -231,7 +231,7 @@
 }
 
 .modal-price {
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--font-display);
   font-size: 1.1rem;
   color: #00ff88;
   letter-spacing: 0.05em;

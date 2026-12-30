@@ -53,33 +53,30 @@ const GenreGame = () => {
 
   return (
     <section className="genre-game">
-      <h2 className="section-title">GENRE GAME</h2>
+      <div className="genre-heading">
+        <span className="section-kicker">TEMUKAN MOOD-MU</span>
+        <h2 className="section-title">Pilih berdasarkan genre.</h2>
+      </div>
 
       <div className="genre-grid">
         {genres.map((genre) => (
-          <div
+          <button
+            type="button"
             key={genre.slug}
             className="genre-card"
             onClick={() => navigate(`/genre/${genre.slug}`)}
             style={{ '--accent': genre.color, backgroundImage: `url(${genre.icon})` }}
+            aria-label={`Jelajahi genre ${genre.label}, ${gameCounts[genre.slug] ?? 0} game`}
           >
-            <div className="genre-icon" aria-hidden="true" />
-            <div className="genre-label">{genre.label}</div>
+            <span className="genre-label">{genre.label}</span>
             
             {/* Menampilkan jumlah game dari Supabase */}
-            <div className="genre-count" style={{ 
-              color: '#fff', 
-              fontSize: '0.85rem', 
-              marginTop: '4px', 
-              position: 'relative', 
-              zIndex: 2,
-              opacity: 0.9 
-            }}>
+            <span className="genre-count">
               {gameCounts[genre.slug] !== undefined ? `${gameCounts[genre.slug]} Games` : '...'}
-            </div>
+            </span>
 
-            <div className="genre-glow" />
-          </div>
+            <span className="genre-glow" aria-hidden="true" />
+          </button>
         ))}
       </div>
     </section>
